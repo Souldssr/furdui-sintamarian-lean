@@ -2,7 +2,7 @@
 
 **中文** · [English](README.en.md) · [中文证明](Furdui-review.md) · [English proof](Furdui-review.en.md) · [定理陈述](lean/Statements.lean) · [复验记录](verification.txt) · [第三方来源](THIRD_PARTY.md)
 
-把数列 $H_n/n$ 中连续的若干项相乘，再对起始下标 $n$ 求和。Furdui 与 Sîntămărian 猜想，只要乘积至少有两个因子，结果就能写成指定的 ζ 值的有理线性组合。**两个或三个因子时成立，四个及以上时均不成立。**
+把数列 $`H_n/n`$ 中连续的若干项相乘，再对起始下标 $`n`$ 求和。Furdui 与 Sîntămărian 猜想，只要乘积至少有两个因子，结果就能写成指定的 ζ 值的有理线性组合。**两个或三个因子时成立，四个及以上时均不成立。**
 
 本项目用 Lean 4 形式化了这一整族级数的[有限差分归约](lean/Reduction.lean)，再应用 [OpenAI 已证明的独立性定理](THIRD_PARTY.md#upstream-proof)得到上述分类。同一论证还推出，从四个因子开始，每个级数的和都是超越数。
 
@@ -14,55 +14,55 @@
 
 ## 结论
 
-对正整数 $q$，令 $H_n=\sum_{j=1}^n 1/j$，并记
+对正整数 $`q`$，令 $`H_n=\sum_{j=1}^n 1/j`$，并记
 
-$$
+```math
 S_q = \sum_{n=1}^{\infty}\prod_{i=0}^{q}\frac{H_{n+i}}{n+i}.
-$$
+```
 
-乘积共有 $q+1$ 个因子。[原猜想](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38)允许使用的单重 ζ 值从 $\zeta(2)$ 到 $\zeta(q+2)$。形式化证明给出的完整分类为
+乘积共有 $`q+1`$ 个因子。[原猜想](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38)允许使用的单重 ζ 值从 $`\zeta(2)`$ 到 $`\zeta(q+2)`$。形式化证明给出的完整分类为
 
-$$
+```math
 S_q\in\mathrm{span}_{\mathbb{Q}}\lbrace\zeta(2),\ldots,\zeta(q+2)\rbrace
 \quad\Longleftrightarrow\quad q\in\lbrace 1,2\rbrace.
-$$
+```
 
-更强地，数族 $1,\zeta(2),\zeta(3),\ldots,S_3,S_4,\ldots$ 在代数数域 $\overline{\mathbb Q}$ 上**线性独立**。这里的关系只涉及有限项。因此每个 $q\ge3$ 的 $S_q$ 都是超越数，否则它就是常数 $1$ 的代数数倍。线性独立仍允许这些数之间存在非线性关系。
+更强地，数族 $`1,\zeta(2),\zeta(3),\ldots,S_3,S_4,\ldots`$ 在代数数域 $`\overline{\mathbb Q}`$ 上**线性独立**。这里的关系只涉及有限项。因此每个 $`q\ge3`$ 的 $`S_q`$ 都是超越数，否则它就是常数 $`1`$ 的代数数倍。线性独立仍允许这些数之间存在非线性关系。
 
 ## 已有结果与本项目的工作
 
 [Furdui 与 Sîntămărian 的原文](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=35)已列出[两个和三个因子的求值公式](lean/Classification.lean#L31-L36)。
 
-$$
+```math
 S_1=\zeta(2)+2\zeta(3),\qquad
 S_2=-\frac{1}{2}\zeta(2)+\frac{5}{4}\zeta(3)+\frac{5}{8}\zeta(4).
-$$
+```
 
-**四个因子就足以给出反例。** [Chen 与 Nguyen 的定理 1](https://arxiv.org/pdf/2507.19502#page=7)给出了 $S_3$ 的显式公式，其中有一项 $-\zeta(2)\zeta(3)/6$，其余各项都符合原猜想的要求。两位作者将它列为潜在反例。现在结合偶数点 ζ 值的公式和 OpenAI 关于 $\pi$ 与奇数点 ζ 值的代数独立性定理，就能证明这个乘积无法改写成所要求的线性组合。
+**四个因子就足以给出反例。** [Chen 与 Nguyen 的定理 1](https://arxiv.org/pdf/2507.19502#page=7)给出了 $`S_3`$ 的显式公式，其中有一项 $`-\zeta(2)\zeta(3)/6`$，其余各项都符合原猜想的要求。两位作者将它列为潜在反例。现在结合偶数点 ζ 值的公式和 OpenAI 关于 $`\pi`$ 与奇数点 ζ 值的代数独立性定理，就能证明这个乘积无法改写成所要求的线性组合。
 
-**如何同时处理所有参数？** 本项目用[有限差分](lean/Reduction.lean)证明，对每个 $q\ge1$ 都有
+**如何同时处理所有参数？** 本项目用[有限差分](lean/Reduction.lean)证明，对每个 $`q\ge1`$ 都有
 
-$$
+```math
 q!\cdot S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
-$$
+```
 
-等号右边第一项是权重 $q+2$ 的 Euler 和。余项 $R_q$ 是常数 $1$ 和权重至多为 $q+1$ 的多重 ζ 值的有理线性组合。这里的权重是多重 ζ 值各个指数之和。这一步无需使用独立性定理。在 [Lean 证明](lean/Extension.lean#L12-L20)中，`reduction k` 对应这里的 $q=k+1$。
+等号右边第一项是权重 $`q+2`$ 的 Euler 和。余项 $`R_q`$ 是常数 $`1`$ 和权重至多为 $`q+1`$ 的多重 ζ 值的有理线性组合。这里的权重是多重 ζ 值各个指数之和。这一步无需使用独立性定理。在 [Lean 证明](lean/Extension.lean#L12-L20)中，`reduction k` 对应这里的 $`q=k+1`$。
 
-**独立性定理用在哪里？** [OpenAI 证明的 Hoffman 基定理](THIRD_PARTY.md#upstream-proof)保证不同权重的部分不能互相抵消。对 $q\ge3$，由 [Euler 和公式](lean/Euler.lean)和上面的代数独立性定理可知，最高权重的部分不能写成 $\zeta(q+2)$ 的代数数倍。
+**独立性定理用在哪里？** [OpenAI 证明的 Hoffman 基定理](THIRD_PARTY.md#upstream-proof)保证不同权重的部分不能互相抵消。对 $`q\ge3`$，由 [Euler 和公式](lean/Euler.lean)和上面的代数独立性定理可知，最高权重的部分不能写成 $`\zeta(q+2)`$ 的代数数倍。
 
-假如存在涉及 $S_3,S_4,\ldots$ 的有限线性关系，在系数非零的 $S_q$ 中取最大的 $q$。只看权重 $q+2$ 的部分，所有下标更小的级数都消失了，单重 ζ 值里也只可能剩下 $\zeta(q+2)$，这就与上一段矛盾。详见[联合线性独立性的形式证明](lean/Family.lean)和[数学说明](Furdui-review.md)。
+假如存在涉及 $`S_3,S_4,\ldots`$ 的有限线性关系，在系数非零的 $`S_q`$ 中取最大的 $`q`$。只看权重 $`q+2`$ 的部分，所有下标更小的级数都消失了，单重 ζ 值里也只可能剩下 $`\zeta(q+2)`$，这就与上一段矛盾。详见[联合线性独立性的形式证明](lean/Family.lean)和[数学说明](Furdui-review.md)。
 
 ## 核对形式化陈述
 
-[Statements.lean](lean/Statements.lean) 采用 mathlib 的 `harmonic`、`riemannZeta`、`HasSum`、`LinearIndependent` 和 `Transcendental`。自然数下标 $n$ 对应原级数的 $n+1$，乘积恰有 $q+1$ 个因子。以下定理位于 `HarmonicReduction.Statements` 命名空间。
+[Statements.lean](lean/Statements.lean) 采用 mathlib 的 `harmonic`、`riemannZeta`、`HasSum`、`LinearIndependent` 和 `Transcendental`。自然数下标 $`n`$ 对应原级数的 $`n+1`$，乘积恰有 $`q+1`$ 个因子。以下定理位于 `HarmonicReduction.Statements` 命名空间。
 
 | 定理 | 结论 |
 | --- | --- |
-| `hasSum` | 对 $q\ge1$，原级数收敛到 `S q`。 |
-| `classification` | 存在 $q+1$ 个有理系数使原式成立，当且仅当 $q=1$ 或 $q=2$。 |
-| `joint` | 常数、单重 ζ 值和所有 $S_{i+3}$ 在代数数域上联合线性独立。 |
-| `outside_alg` | 对 $q\ge3$，即使允许常数项和任意整数点 $k\ge2$ 的 $\zeta(k)$，仍无法用代数系数线性表示 $S_q$。 |
-| `transcendental` | 对 $q\ge3$，`Transcendental ℚ (S q)`。 |
+| `hasSum` | 对 $`q\ge1`$，原级数收敛到 `S q`。 |
+| `classification` | 存在 $`q+1`$ 个有理系数使原式成立，当且仅当 $`q=1`$ 或 $`q=2`$。 |
+| `joint` | 常数、单重 ζ 值和所有 $`S_{i+3}`$ 在代数数域上联合线性独立。 |
+| `outside_alg` | 对 $`q\ge3`$，即使允许常数项和任意整数点 $`k\ge2`$ 的 $`\zeta(k)`$，仍无法用代数系数线性表示 $`S_q`$。 |
+| `transcendental` | 对 $`q\ge3`$，`Transcendental ℚ (S q)`。 |
 
 [EndToEnd.lean](lean/EndToEnd.lean) 将上游的三条已证定理接入本地证明。两个入口都无需调用方另行提供独立性假设。Lean 内核检查这些形式化陈述的证明。判断数学结果的首创性还需另行考察文献。
 
@@ -99,6 +99,14 @@ python -B -u .\verify.py `
 - [完整复验记录](verification.txt)包括 `Statements.lean` 的五条定理、18 个模块的重放结果和 24 个文件的 SHA-256。
 - [PowerShell 复验记录](lean/end-to-end.txt)对应 [Verify.ps1](lean/Verify.ps1) 的独立运行，覆盖 17 个模块和七条关键定理，附有 20 个文件的 SHA-256。[分步说明](lean/README.md)列出各模块的作用及单独检查本地归约或复用上游模块的命令。
 
-## 许可与引用
+## 来源与引用
+
+- **原题与先例。** [Furdui 与 Sîntămărian，2023 年，第 35–38 页](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=35)给出低阶求值，[第 38 页的猜想](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38)用 `k` 表示本文的 `q`。四因子的显式公式见 [Chen 与 Nguyen，定理 1，期刊版第 9 页](https://math.colgate.edu/~integers/aap6/aap6.pdf#page=9)。
+- **证明依赖。** 本项目给出[有限差分归约](lean/Reduction.lean)。[完整分类与线性独立性](lean/Statements.lean)还使用了 [OpenAI 的独立性和 Hoffman 基定理](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean)。[第三方来源](THIRD_PARTY.md#upstream-proof)列明固定提交及 MIT 存档。下载包不含外部证明导出。
+- **引用本项目。** 请在 [BibTeX](CITATIONS.bib) 中选用证明稿或软件条目，附所用版本和声明名，例如 `HarmonicReduction.Statements.classification`。软件的 [CITATION.cff](CITATION.cff) 使用项目名，Souldssr 为维护联系人。引用完整结论时请同时注明上游定理。主要推导与形式化由 AI 完成。
+
+[下载 v1.1.0 与校验值](https://github.com/Souldssr/furdui-sintamarian-lean/releases/tag/v1.1.0) · [GitHub 公式规范与推送前检查](GITHUB_MATH.md)
+
+## 许可
 
 本项目的证明源码、复验脚本和文档采用 [Apache License 2.0](LICENSE)。论文、上游证明和外部软件的署名、版本及许可见[第三方来源说明](THIRD_PARTY.md)。

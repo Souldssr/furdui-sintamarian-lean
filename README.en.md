@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English** · [Full proof](Furdui-review.en.md) · [中文证明](Furdui-review.md) · [Theorem statements](lean/Statements.lean) · [Verification log](verification.txt) · [Sources and licenses](THIRD_PARTY.md)
 
-Divide each harmonic number $H_n$ by its index $n$. Multiply a fixed number of consecutive terms of this sequence, then sum over all starting indices. Furdui and Sîntămărian conjectured that for any product of at least two factors, the sum is a rational linear combination of specified zeta values. **The representation exists for two or three factors and fails for four or more.**
+Divide each harmonic number $`H_n`$ by its index $`n`$. Multiply a fixed number of consecutive terms of this sequence, then sum over all starting indices. Furdui and Sîntămărian conjectured that for any product of at least two factors, the sum is a rational linear combination of specified zeta values. **The representation exists for two or three factors and fails for four or more.**
 
 This project formalizes a [finite-difference reduction](lean/Reduction.lean) in Lean 4 for the entire family. It applies [independence theorems proved by OpenAI](THIRD_PARTY.md#upstream-proof) to obtain the classification. The same argument shows that each sum with four or more factors is transcendental.
 
@@ -14,61 +14,61 @@ This project formalizes a [finite-difference reduction](lean/Reduction.lean) in 
 
 ## Results
 
-For a positive integer $q$, let $H_n=\sum_{j=1}^n 1/j$ and define
+For a positive integer $`q`$, let $`H_n=\sum_{j=1}^n 1/j`$ and define
 
-$$
+```math
 S_q=\sum_{n=1}^{\infty}\prod_{i=0}^{q}\frac{H_{n+i}}{n+i}.
-$$
+```
 
-There are $q+1$ factors. The [original conjecture](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38) allows ordinary zeta values from $\zeta(2)$ to $\zeta(q+2)$. The precise classification is
+There are $`q+1`$ factors. The [original conjecture](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38) allows ordinary zeta values from $`\zeta(2)`$ to $`\zeta(q+2)`$. The precise classification is
 
-$$
+```math
 S_q\in\mathrm{span}_{\mathbb{Q}}\lbrace\zeta(2),\ldots,\zeta(q+2)\rbrace
 \quad\Longleftrightarrow\quad q\in\lbrace 1,2\rbrace.
-$$
+```
 
 **Joint linear independence.** The indexed family
 
-$$
+```math
 1,\ \zeta(2),\ \zeta(3),\ \ldots,\ S_3,\ S_4,\ \ldots
-$$
+```
 
-is linearly independent over $\overline{\mathbb{Q}}$. Every relation involves finitely many indices. In particular, each $S_q$ with $q\ge 3$ is transcendental, since an algebraic value would be an algebraic multiple of the first entry, $1$. Linear independence still allows nonlinear relations.
+is linearly independent over $`\overline{\mathbb{Q}}`$. Every relation involves finitely many indices. In particular, each $`S_q`$ with $`q\ge 3`$ is transcendental, since an algebraic value would be an algebraic multiple of the first entry, $`1`$. Linear independence still allows nonlinear relations.
 
 ## Prior work and the contribution of this project
 
 [Furdui and Sîntămărian](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=35) gave the [evaluations for two and three factors](lean/Classification.lean#L31-L36) in their paper.
 
-$$
+```math
 S_1=\zeta(2)+2\zeta(3),\qquad
 S_2=-\frac{1}{2}\zeta(2)+\frac{5}{4}\zeta(3)+\frac{5}{8}\zeta(4).
-$$
+```
 
-**Four factors already give a counterexample.** The closed form for $S_3$ in [Chen and Nguyen, Theorem 1](https://arxiv.org/pdf/2507.19502#page=7) contains the term $-\zeta(2)\zeta(3)/6$. Every other term has the required form. The authors identified this as a potential counterexample. The formulas for even zeta values and OpenAI's theorem on the algebraic independence of $\pi$ and the odd zeta values now rule out rewriting that product as the required rational linear combination.
+**Four factors already give a counterexample.** The closed form for $`S_3`$ in [Chen and Nguyen, Theorem 1](https://arxiv.org/pdf/2507.19502#page=7) contains the term $`-\zeta(2)\zeta(3)/6`$. Every other term has the required form. The authors identified this as a potential counterexample. The formulas for even zeta values and OpenAI's theorem on the algebraic independence of $`\pi`$ and the odd zeta values now rule out rewriting that product as the required rational linear combination.
 
-**A single reduction for all parameters.** The [finite-difference argument](lean/Reduction.lean) in this repository gives, for every $q\ge1$,
+**A single reduction for all parameters.** The [finite-difference argument](lean/Reduction.lean) in this repository gives, for every $`q\ge1`$,
 
-$$
+```math
 q!\cdot S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
-$$
+```
 
-The Euler sum on the right has weight $q+2$. The remainder $R_q$ is a rational linear combination of $1$ and multiple zeta values of weight at most $q+1$. The weight of a multiple zeta value is the sum of its exponents. This step uses no independence theorem. In the [Lean proof](lean/Extension.lean#L12-L20), `reduction k` corresponds to $q=k+1$ here.
+The Euler sum on the right has weight $`q+2`$. The remainder $`R_q`$ is a rational linear combination of $`1`$ and multiple zeta values of weight at most $`q+1`$. The weight of a multiple zeta value is the sum of its exponents. This step uses no independence theorem. In the [Lean proof](lean/Extension.lean#L12-L20), `reduction k` corresponds to $`q=k+1`$ here.
 
-**Where the upstream theorems enter.** [OpenAI's proof of the Hoffman basis theorem](THIRD_PARTY.md#upstream-proof) lets us [separate the weights](lean/BasisBridge.lean). For $q\ge3$, [Euler's identity](lean/Euler.lean) and the algebraic independence theorem above [rule out](lean/Obstruction.lean) any equality between the highest-weight term and an algebraic multiple of $\zeta(q+2)$.
+**Where the upstream theorems enter.** [OpenAI's proof of the Hoffman basis theorem](THIRD_PARTY.md#upstream-proof) lets us [separate the weights](lean/BasisBridge.lean). For $`q\ge3`$, [Euler's identity](lean/Euler.lean) and the algebraic independence theorem above [rule out](lean/Obstruction.lean) any equality between the highest-weight term and an algebraic multiple of $`\zeta(q+2)`$.
 
-In a putative finite linear relation involving $S_3,S_4,\ldots$, take the largest $q$ for which $S_q$ has a nonzero coefficient. At weight $q+2$, all series with smaller indices drop out and the only possible ordinary zeta value is $\zeta(q+2)$. This would force precisely the equality just ruled out. See [the formal argument](lean/Family.lean) and the full mathematical proof in [English](Furdui-review.en.md) or [Chinese](Furdui-review.md).
+In a putative finite linear relation involving $`S_3,S_4,\ldots`$, take the largest $`q`$ for which $`S_q`$ has a nonzero coefficient. At weight $`q+2`$, all series with smaller indices drop out and the only possible ordinary zeta value is $`\zeta(q+2)`$. This would force precisely the equality just ruled out. See [the formal argument](lean/Family.lean) and the full mathematical proof in [English](Furdui-review.en.md) or [Chinese](Furdui-review.md).
 
 ## Read the formal statements
 
-[Statements.lean](lean/Statements.lean) defines the series with mathlib's `harmonic` and `tsum`. Lean starts the summation index at zero, so the first harmonic number in term `n` is $H_{n+1}$. The following theorems are in `HarmonicReduction.Statements`.
+[Statements.lean](lean/Statements.lean) defines the series with mathlib's `harmonic` and `tsum`. Lean starts the summation index at zero, so the first harmonic number in term `n` is $`H_{n+1}`$. The following theorems are in `HarmonicReduction.Statements`.
 
 | Theorem | What it proves |
 | --- | --- |
-| [`hasSum`](lean/Statements.lean#L39) | For every positive $q$, the series converges to `S q`. |
-| [`classification`](lean/Statements.lean#L47) | A representation with $q+1$ rational coefficients exists exactly when $q=1$ or $q=2$. |
+| [`hasSum`](lean/Statements.lean#L39) | For every positive $`q`$, the series converges to `S q`. |
+| [`classification`](lean/Statements.lean#L47) | A representation with $`q+1`$ rational coefficients exists exactly when $`q=1`$ or $`q=2`$. |
 | [`joint`](lean/Statements.lean#L79) | The full indexed family is linearly independent over the algebraic numbers. |
-| [`outside_alg`](lean/Statements.lean#L92) | For $q\ge3$, no finite linear combination of $1$ and the values $\zeta(k)$ at integers $k\ge2$ with algebraic coefficients equals $S_q$. |
-| [`transcendental`](lean/Statements.lean#L104) | `Transcendental ℚ (S q)` holds for $q\ge3$. |
+| [`outside_alg`](lean/Statements.lean#L92) | For $`q\ge3`$, no finite linear combination of $`1`$ and the values $`\zeta(k)`$ at integers $`k\ge2`$ with algebraic coefficients equals $`S_q`$. |
+| [`transcendental`](lean/Statements.lean#L104) | `Transcendental ℚ (S q)` holds for $`q\ge3`$. |
 
 [EndToEnd.lean](lean/EndToEnd.lean) supplies the upstream results from the checked proof terms. The final theorems require no independence hypotheses from the caller. The Lean kernel checks the proofs of the formal statements. Establishing priority for the mathematical results requires a separate review of the literature.
 
@@ -111,6 +111,14 @@ The run reuses the installed Lean standard library and compiled mathlib dependen
 - [Full verification log](verification.txt) includes the 18-module replay and SHA-256 digests of 24 files.
 - [PowerShell verification log](lean/end-to-end.txt) covers the separate 17-module run through `EndToEnd.lean`. The [module guide in Chinese](lean/README.md) explains both entry points.
 
-## License and attribution
+## Sources and citation
+
+- **Question and prior cases.** [Furdui and Sîntămărian (2023), pp. 35–38](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=35) evaluate the low cases. Their [conjecture on p. 38](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38) uses `k` for our `q`. For the four-factor formula see [Chen and Nguyen, Theorem 1, p. 9 of the journal article](https://math.colgate.edu/~integers/aap6/aap6.pdf#page=9).
+- **Dependencies.** The [finite-difference reduction](lean/Reduction.lean) is local. The [classification and joint independence](lean/Statements.lean) also use [OpenAI's independence and Hoffman basis theorems](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean). [Third-party sources](THIRD_PARTY.md#upstream-proof) identify the commit and the MIT archive. The external proof export is separate.
+- **How to cite.** Select the proof notes or software entry in [BibTeX](CITATIONS.bib). Include the revision and a declaration such as `HarmonicReduction.Statements.classification`. [CITATION.cff](CITATION.cff) names the software project and Souldssr as maintainer. Cite the upstream results when using the full classification. AI produced most of the derivations and formalization.
+
+[Download v1.1.0 and checksums](https://github.com/Souldssr/furdui-sintamarian-lean/releases/tag/v1.1.0) · [GitHub math and pre-push checks](GITHUB_MATH.md)
+
+## License
 
 The project files are licensed under [Apache-2.0](LICENSE). See [Third-party sources](THIRD_PARTY.md) for the mathematical references, proof archive, tools and their respective terms. This repository does not bundle the upstream proof export or compiled libraries.

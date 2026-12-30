@@ -6,7 +6,7 @@
 
 ## 上游证明与本地复验
 
-最终声明在 [EndToEnd.lean](EndToEnd.lean)。`furdui` 对每个正整数 $q$ 给出原猜想的分类，`outside` 对 $q\ge3$ 排除常数和所有单重 ζ 值的有理线性组合。`joint_alg` 与 `joint_rat` 分别给出代数数和有理数上的全族线性独立性。它们不再要求调用方提供 `OddValues` 或 `HoffmanInput`。
+最终声明在 [EndToEnd.lean](EndToEnd.lean)。`furdui` 对每个正整数 $`q`$ 给出原猜想的分类，`outside` 对 $`q\ge3`$ 排除常数和所有单重 ζ 值的有理线性组合。`joint_alg` 与 `joint_rat` 分别给出代数数和有理数上的全族线性独立性。它们不再要求调用方提供 `OddValues` 或 `HoffmanInput`。
 
 ### 首次运行
 
@@ -67,7 +67,7 @@ $upstream = Join-Path ([IO.Path]::GetTempPath()) ("hoffman-" + [guid]::NewGuid()
 | [Weights](Weights.lean)、[Convergence](Convergence.lean) | 将调和数幂拆为严格嵌套和，并证明收敛。 |
 | [Euler](Euler.lean)、[LowWeights](LowWeights.lean) | 从有限和证明 Euler 公式与两个低权重求值。 |
 | [Obstruction](Obstruction.lean) | 定义单重 ζ 值和输入 `OddValues`，用多项式代入排除同权重抵消。 |
-| [Classification](Classification.lean)、[Small](Small.lean) | 定义原猜想对应的 `Target`，推导 $q=1,2$ 的值和分类。 |
+| [Classification](Classification.lean)、[Small](Small.lean) | 定义原猜想对应的 `Target`，推导 $`q=1,2`$ 的值和分类。 |
 | [Hoffman](Hoffman.lean) | 定义 `HoffmanInput`，构造投影，得出 `furdui_iff`。 |
 | [Extension](Extension.lean) | `reduction` 不要求独立性。其余定理处理改变系数域后的投影和代数独立性。 |
 | [Family](Family.lean) | `joint_rational` 与 `joint_independence` 证明全族的条件线性独立性。末尾列出各结论的参数。 |
@@ -79,9 +79,9 @@ $upstream = Join-Path ([IO.Path]::GetTempPath()) ("hoffman-" + [guid]::NewGuid()
 
 ## 怎样核对定理与原题
 
-- `productTerm q n` 的起始指标是 0，对应原题的 $m=n+1$。乘积有 $q+1$ 个因子。`Sums` 指实数部分和的极限。
-- `Z i` 以实际级数定义，等于 $\zeta(i+2)$。`Target q` 要求极限存在且落在 $\zeta(2),\ldots,\zeta(q+2)$ 的有理线性包中。
-- `reduction q` 归约的是 $S_{q+1}$。在全族定理中，`Index.zeta i` 表示 $\zeta(i+2)$，`Index.product i` 表示 $S_{i+3}$，另有一个常数 1。
-- `furdui_iff` 和 `joint_rational` 的参数是 `OddValues`、`HoffmanInput` 两组数据。`joint_independence` 还给定域 $K,V$、实数嵌入 $e$ 和两条在 $K$ 上的独立性。在 `EndToEnd.joint_alg` 中取 $K=\overline{\mathbf Q}$、 $V=\mathbf C$，对应 Lean 的 `algebraicClosure ℚ ℂ` 和 `ℂ`。
+- `productTerm q n` 的起始指标是 0，对应原题的 $`m=n+1`$。乘积有 $`q+1`$ 个因子。`Sums` 指实数部分和的极限。
+- `Z i` 以实际级数定义，等于 $`\zeta(i+2)`$。`Target q` 要求极限存在且落在 $`\zeta(2),\ldots,\zeta(q+2)`$ 的有理线性包中。
+- `reduction q` 归约的是 $`S_{q+1}`$。在全族定理中，`Index.zeta i` 表示 $`\zeta(i+2)`$，`Index.product i` 表示 $`S_{i+3}`$，另有一个常数 1。
+- `furdui_iff` 和 `joint_rational` 的参数是 `OddValues`、`HoffmanInput` 两组数据。`joint_independence` 还给定域 $`K,V`$、实数嵌入 $`e`$ 和两条在 $`K`$ 上的独立性。在 `EndToEnd.joint_alg` 中取 $`K=\overline{\mathbf Q}`$、 $`V=\mathbf C`$，对应 Lean 的 `algebraicClosure ℚ ℂ` 和 `ℂ`。
 
 `#print axioms` 显示的 `propext`、`Classical.choice` 和 `Quot.sound` 是 Lean 的标准逻辑基础。参数中的数学假设请看 `#check` 打印的定理类型。`EndToEnd.lean` 的四个结论都已具体化。

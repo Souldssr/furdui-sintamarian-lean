@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the release or commit used and the relevant theorem in lean/Statements.lean. Cite the upstream independence results separately, as described in THIRD_PARTY.md."
+type: software
+title: "A Lean 4 Formalization of the Furdui–Sîntămărian Conjecture and Its Exact Range of Validity"
+authors:
+  - name: "Furdui–Sîntămărian Lean project"
+contact:
+  - name: "Souldssr"
+    website: "https://github.com/Souldssr"
+repository-code: "https://github.com/Souldssr/furdui-sintamarian-lean"
+url: "https://github.com/Souldssr/furdui-sintamarian-lean"
+version: "1.1.0"
+license: Apache-2.0
+abstract: "Lean proofs for series of products of consecutive harmonic numbers. The classification uses OpenAI's upstream independence theorems. AI produced most of the derivations, formalization and documentation. Souldssr initiated and maintains the project."
+keywords:
+  - Lean 4
+  - harmonic numbers
+  - multiple zeta values
+  - formal verification
